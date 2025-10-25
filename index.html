@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decider by SWC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="wrapper">
+    <header class="app-header">
+      <h1>Decider <span class="by">by SWC</span></h1>
+      <p class="tagline">Type two choices. Let the animations vote. Get a clear answer.</p>
+    </header>
+
+    <section class="panel input-panel glass">
+      <form id="choiceForm" class="flex">
+        <div class="field">
+          <label for="choiceA">Choice A</label>
+          <input id="choiceA" name="choiceA" type="text" maxlength="60" placeholder="e.g. Sushi">
+        </div>
+        <div class="field">
+          <label for="choiceB">Choice B</label>
+          <input id="choiceB" name="choiceB" type="text" maxlength="60" placeholder="e.g. Pizza">
+        </div>
+        <div class="controls">
+          <button id="runAll" class="btn primary" type="button">Run All</button>
+          <button id="clear" class="btn subtle" type="button">Clear</button>
+          <button id="share" class="btn ghost" type="button">Share</button>
+        </div>
+      </form>
+      <div class="hints">Tip: press Enter in any field to run all. Your last choices are saved.</div>
+    </section>
+
+    <section class="panel modes-panel">
+      <div class="mode-grid">
+        <article class="card glass" data-mode="coin">
+          <header><h3>Coin Toss</h3></header>
+          <div class="stage">
+            <canvas id="coinCanvas" width="220" height="220"></canvas>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Toss</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+
+        <article class="card glass" data-mode="bottle">
+          <header><h3>Spin Bottle</h3></header>
+          <div class="stage">
+            <div class="bottle" id="bottle"></div>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Spin</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+
+        <article class="card glass" data-mode="dice">
+          <header><h3>Dice Duel</h3></header>
+          <div class="stage dice">
+            <div class="cube" id="dice">
+              <div class="face one">1</div>
+              <div class="face two">2</div>
+              <div class="face three">3</div>
+              <div class="face four">4</div>
+              <div class="face five">5</div>
+              <div class="face six">6</div>
+            </div>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Roll</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+
+        <article class="card glass" data-mode="wheel">
+          <header><h3>Decision Wheel</h3></header>
+          <div class="stage">
+            <canvas id="wheelCanvas" width="220" height="220"></canvas>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Spin</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+
+        <article class="card glass" data-mode="ball">
+          <header><h3>Bouncing Ball</h3></header>
+          <div class="stage">
+            <canvas id="ballCanvas" width="220" height="220"></canvas>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Bounce</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+
+        <article class="card glass" data-mode="cards">
+          <header><h3>Card Draw</h3></header>
+          <div class="stage cards" id="cardsStage">
+            <div class="card-back"></div>
+            <div class="card-back"></div>
+          </div>
+          <footer class="card-footer">
+            <button class="btn small runOne">Draw</button>
+            <output class="result">Ready</output>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel glass final">
+      <div class="summary">
+        <div class="tally">
+          <span id="scoreA" class="chip">A: 0</span>
+          <span id="scoreB" class="chip">B: 0</span>
+        </div>
+        <h2 id="finalVerdict">Set your choices to begin</h2>
+        <p class="explain" id="explain">Run one or run all and the majority wins.</p>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <p>Built for real world indecision. No frameworks. Glow design with CSS only.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
