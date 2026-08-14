@@ -68,8 +68,8 @@ function resetScores(){
 $("#choiceForm").addEventListener("submit", e => {
   e.preventDefault();
 });
-$("#choiceA").addEventListener("change", () => setChoices($("#choiceA").value, $("#choiceB").value));
-$("#choiceB").addEventListener("change", () => setChoices($("#choiceA").value, $("#choiceB").value));
+$("#choiceA").addEventListener("input", () => setChoices($("#choiceA").value, $("#choiceB").value));
+$("#choiceB").addEventListener("input", () => setChoices($("#choiceA").value, $("#choiceB").value));
 $("#choiceA").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); runAll(); } });
 $("#choiceB").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); runAll(); } });
 
