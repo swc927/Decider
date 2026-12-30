@@ -22,3 +22,6 @@ Open `index.html` in a browser. That is it.
 ## Deploy
 Push to GitHub and enable GitHub Pages on the repository for an instant site.
 
+## Tool update
+
+Prevent overlapping Run All sequences and restore the controls when animation finishes.

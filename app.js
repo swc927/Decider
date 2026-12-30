@@ -126,14 +126,15 @@ function showVerdict(){
 
 // Run all
 async function runAll(){
-  resetScores();
-  // chain in sequence to enjoy the show
-  await runCoin();
-  await runBottle();
-  await runDice();
-  await runWheel();
-  await runBall();
-  await runCards();
+  if ($("#runAll").disabled) return;
+  const controls = document.querySelectorAll("#runAll, .runOne, #clear, #choiceA, #choiceB");
+  controls.forEach(control => control.disabled = true);
+  try {
+    resetScores();
+    for (const run of [runCoin, runBottle, runDice, runWheel, runBall, runCards]) await run();
+  } finally {
+    controls.forEach(control => control.disabled = false);
+  }
 }
 
 // Coin canvas flip
